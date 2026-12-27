@@ -1,4 +1,3 @@
-#Model Architecture
 import torch.nn as nn
 import torch.nn.functional as F
 
@@ -19,8 +18,8 @@ class FaceNet(nn.Module):
         self.net = nn.Sequential(
             nn.Conv2d(3, 32, 3, 1, 1), nn.BatchNorm2d(32), nn.ReLU(),
             Block(32, 64), Block(64, 128), Block(128, 256), Block(256, 256),
-            nn.AdaptiveAvgPool2d(1), nn.Flatten(),
-            nn.Dropout(0.3), nn.Linear(256, dim))
+            nn.Flatten(), nn.Dropout(0.4),
+            nn.Linear(256*7*7, dim), nn.BatchNorm1d(dim))
 
     def forward(self, x):
         return F.normalize(self.net(x), dim=1)
