@@ -16,3 +16,4 @@ venv/
 splits.csv
 face_detection_yunet_2023mar.onnx
 history_mixed.csv 
+facenet_semi-hard.pt
