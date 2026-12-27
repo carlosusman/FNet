@@ -1,5 +1,6 @@
 # Dataset
 data/
+gallery.json
 
 # Jupyter temporary files
 .ipynb_checkpoints/
@@ -8,6 +9,10 @@ data/
 __pycache__/
 *.pyc
 
+#Virtual Env
+venv/
+
 #Other Files
 splits.csv
 face_detection_yunet_2023mar.onnx
+history_mixed.csv 

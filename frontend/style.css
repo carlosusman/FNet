@@ -1,0 +1,25 @@
+:root {
+  --ink: #14233b;
+  --paper: #eef2f6;
+  --accent: #2448c9;
+  --known: #12a57a;
+  --unknown: #e8930c;
+}
+
+body { background: var(--paper); color: var(--ink); }
+h1, h2 { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 700; }
+h1 { font-size: 2.2rem; }
+h2 { font-size: 1.25rem; }
+
+.btn-primary { --bs-btn-bg: var(--accent); --bs-btn-border-color: var(--accent); }
+.nav-pills { --bs-nav-pills-link-active-bg: var(--ink); --bs-nav-link-color: var(--ink); }
+
+.status { border-left: 4px solid var(--unknown); padding-left: .6rem; }
+.status.ok { border-color: var(--known); }
+
+/* media and the box layer sit exactly on top of each other */
+.stage { position: relative; display: inline-block; max-width: 100%; }
+.stage canvas:not(.overlay), .stage video { display: block; max-width: 100%; height: auto; border-radius: 6px; }
+.stage video:not([src]) { min-width: 1px; }
+#cam:not(.live), #player:not([src]) { display: none; }
+.overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Face Recognition</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>tailwind.config = { prefix: "tw-", corePlugins: { preflight: false } };</script>
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+  <main class="tw-max-w-5xl tw-mx-auto tw-px-4 tw-py-6">
+    <header class="tw-flex tw-flex-wrap tw-justify-between tw-items-center tw-gap-3 tw-mb-4">
+      <h1 class="tw-m-0">Face Recognition</h1>
+      <span id="server" class="status">Checking server</span>
+    </header>
+
+    <ul class="nav nav-pills mb-3">
+      <li class="nav-item"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#image">Image</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#video">Video</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#webcam">Webcam</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#people">Enrol and gallery</button></li>
+    </ul>
+
+    <div id="alert" class="alert d-none" role="alert"></div>
+
+    <div class="tab-content">
+      <section class="tab-pane show active" id="image">
+        <input type="file" id="imageFile" class="form-control mb-2" accept="image/*">
+        <p id="imageInfo" class="text-muted">Choose a photo to recognise the faces in it.</p>
+        <div class="stage"><canvas id="imageCanvas" width="0" height="0"></canvas></div>
+      </section>
+
+      <section class="tab-pane" id="video">
+        <div class="tw-flex tw-gap-2 tw-mb-2">
+          <input type="file" id="videoFile" class="form-control" accept="video/*">
+          <select id="videoSkip" class="form-select tw-w-56" aria-label="Frame interval">
+            <option value="2">Every 2nd frame</option>
+            <option value="3" selected>Every 3rd frame</option>
+            <option value="4">Every 4th frame</option>
+          </select>
+        </div>
+        <p id="videoInfo" class="text-muted">Choose a video. It is processed first, then plays with names.</p>
+        <div class="stage">
+          <video id="player" controls muted playsinline></video>
+          <canvas id="videoCanvas" class="overlay" width="0" height="0"></canvas>
+        </div>
+      </section>
+
+      <section class="tab-pane" id="webcam">
+        <div class="tw-flex tw-flex-wrap tw-gap-2 tw-mb-2">
+          <button id="start" class="btn btn-primary">Start camera</button>
+          <button id="stop" class="btn btn-outline-secondary" disabled>Stop camera</button>
+          <select id="camSkip" class="form-select tw-w-56" aria-label="Frame interval">
+            <option value="2">Every 2nd frame</option>
+            <option value="3" selected>Every 3rd frame</option>
+            <option value="4">Every 4th frame</option>
+          </select>
+        </div>
+        <p id="camInfo" class="text-muted">The camera is off.</p>
+        <div class="stage">
+          <video id="cam" autoplay muted playsinline></video>
+          <canvas id="camCanvas" class="overlay" width="0" height="0"></canvas>
+        </div>
+      </section>
+
+      <section class="tab-pane" id="people">
+        <div class="row g-4">
+          <div class="col-md-6">
+            <h2>Enrol a person</h2>
+            <label class="form-label" for="name">Name</label>
+            <input id="name" class="form-control mb-3">
+            <label class="form-label" for="photos">About 5 clear photos of this person only</label>
+            <input type="file" id="photos" class="form-control mb-3" accept="image/*" multiple>
+            <button id="enrol" class="btn btn-primary">Enrol person</button>
+          </div>
+          <div class="col-md-6">
+            <h2>Gallery</h2>
+            <ul id="gallery" class="list-group"></ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
